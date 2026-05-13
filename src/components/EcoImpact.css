@@ -1,0 +1,125 @@
+.eco-impact {
+	padding: 5rem 0;
+	background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 40%, #f8fafc 100%);
+	position: relative;
+}
+
+.eco-impact-header {
+	text-align: center;
+	max-width: 720px;
+	margin: 0 auto 3rem;
+}
+
+.eco-impact-kicker {
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--primary-green, #059669);
+	margin-bottom: 0.75rem;
+}
+
+.eco-impact-title {
+	font-size: clamp(1.75rem, 4vw, 2.35rem);
+	font-weight: 800;
+	color: var(--text-primary, #0f172a);
+	margin: 0 0 0.75rem;
+	font-family: "Poppins", sans-serif;
+	line-height: 1.2;
+}
+
+.eco-impact-sub {
+	font-size: 1.05rem;
+	color: var(--text-secondary, #475569);
+	line-height: 1.65;
+	margin: 0;
+}
+
+.eco-impact-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.5rem;
+}
+
+.eco-impact-card {
+	background: #fff;
+	border-radius: 20px;
+	padding: 1.75rem 1.5rem;
+	border: 1px solid rgba(16, 185, 129, 0.15);
+	box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.eco-impact-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 12px 40px rgba(5, 150, 105, 0.12);
+	border-color: rgba(16, 185, 129, 0.35);
+}
+
+.eco-impact-icon-wrap {
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: rgba(16, 185, 129, 0.12);
+	color: var(--primary-green, #059669);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1.25rem;
+}
+
+.eco-impact-card-title {
+	font-size: 1.125rem;
+	font-weight: 800;
+	color: var(--text-primary, #0f172a);
+	margin: 0 0 0.5rem;
+	font-family: "Poppins", sans-serif;
+}
+
+.eco-impact-card-text {
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: var(--text-secondary, #64748b);
+	margin: 0;
+}
+
+/* Dark mode (matches ThemeContext: data-theme on <html>) */
+[data-theme="dark"] .eco-impact {
+	background: linear-gradient(180deg, #0f172a 0%, #0b1220 50%, #020617 100%);
+}
+
+[data-theme="dark"] .eco-impact-kicker {
+	color: #34d399;
+}
+
+[data-theme="dark"] .eco-impact-title {
+	color: #f1f5f9;
+}
+
+[data-theme="dark"] .eco-impact-sub {
+	color: #94a3b8;
+}
+
+[data-theme="dark"] .eco-impact-card {
+	background: #1e293b;
+	border-color: rgba(52, 211, 153, 0.2);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .eco-impact-card:hover {
+	border-color: rgba(52, 211, 153, 0.45);
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .eco-impact-icon-wrap {
+	background: rgba(52, 211, 153, 0.15);
+	color: #34d399;
+}
+
+[data-theme="dark"] .eco-impact-card-title {
+	color: #f1f5f9;
+}
+
+[data-theme="dark"] .eco-impact-card-text {
+	color: #94a3b8;
+}

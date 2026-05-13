@@ -1,0 +1,215 @@
+.testimonials {
+	padding: 5rem 0;
+	background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%, #f1f5f9 100%);
+}
+
+.testimonials-header {
+	text-align: center;
+	max-width: 640px;
+	margin: 0 auto 3rem;
+}
+
+.testimonials-kicker {
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--primary-green, #2d9f84);
+	margin-bottom: 0.75rem;
+}
+
+.testimonials-title {
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+	font-weight: 800;
+	color: var(--text-primary, #1a202c);
+	margin-bottom: 0.75rem;
+	font-family: "Poppins", sans-serif;
+}
+
+.testimonials-sub {
+	font-size: 1.05rem;
+	color: var(--text-secondary, #64748b);
+	line-height: 1.6;
+	margin: 0;
+}
+
+.testimonials-slider {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 1rem;
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+	.testimonials-slider {
+		grid-template-columns: 1fr;
+	}
+	.testimonials-nav {
+		display: none;
+	}
+}
+
+.testimonials-nav {
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+	border: 1px solid rgba(45, 159, 132, 0.25);
+	background: #fff;
+	color: var(--primary-green, #2d9f84);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.testimonials-nav:hover {
+	background: rgba(45, 159, 132, 0.08);
+	box-shadow: 0 4px 16px rgba(45, 159, 132, 0.15);
+	transform: translateY(-1px);
+}
+
+.testimonials-card {
+	position: relative;
+	background: #fff;
+	border-radius: 24px;
+	padding: 2.5rem 2rem;
+	box-shadow: 0 8px 40px rgba(15, 23, 42, 0.08);
+	border: 1px solid rgba(226, 232, 240, 0.9);
+	animation: testimonialIn 0.45s ease;
+	min-height: 280px;
+	display: flex;
+	flex-direction: column;
+}
+
+@keyframes testimonialIn {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.testimonials-quote-icon {
+	color: rgba(45, 159, 132, 0.2);
+	margin-bottom: 1rem;
+}
+
+.testimonials-stars {
+	display: flex;
+	gap: 0.25rem;
+	color: #f59e0b;
+	margin-bottom: 1.25rem;
+}
+
+.testimonials-text {
+	margin: 0 0 1.5rem;
+	font-size: 1.125rem;
+	line-height: 1.75;
+	color: var(--text-primary, #334155);
+	font-style: normal;
+	font-weight: 500;
+	flex: 1;
+}
+
+.testimonials-name {
+	font-weight: 800;
+	font-size: 1rem;
+	color: var(--text-primary, #0f172a);
+	margin: 0 0 0.25rem;
+	font-family: "Poppins", sans-serif;
+}
+
+.testimonials-role {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--text-secondary, #64748b);
+}
+
+.testimonials-dots {
+	display: flex;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 2rem;
+}
+
+.testimonials-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	border: none;
+	background: #cbd5e1;
+	cursor: pointer;
+	padding: 0;
+	transition: transform 0.2s, background 0.2s;
+}
+
+.testimonials-dot.is-active {
+	background: var(--primary-green, #2d9f84);
+	transform: scale(1.15);
+}
+
+/* Dark mode — ThemeContext sets data-theme on <html> */
+[data-theme="dark"] .testimonials {
+	background: linear-gradient(180deg, #0f172a 0%, #0b1220 45%, #020617 100%);
+}
+
+[data-theme="dark"] .testimonials-title {
+	color: #f1f5f9;
+}
+
+[data-theme="dark"] .testimonials-sub {
+	color: #94a3b8;
+}
+
+[data-theme="dark"] .testimonials-kicker {
+	color: #34d399;
+}
+
+[data-theme="dark"] .testimonials-nav {
+	background: #1e293b;
+	border-color: rgba(52, 211, 153, 0.35);
+	color: #34d399;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .testimonials-nav:hover {
+	background: rgba(52, 211, 153, 0.12);
+	box-shadow: 0 4px 20px rgba(52, 211, 153, 0.15);
+}
+
+[data-theme="dark"] .testimonials-card {
+	background: #1e293b;
+	border-color: rgba(51, 65, 85, 0.9);
+	box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .testimonials-quote-icon {
+	color: rgba(52, 211, 153, 0.25);
+}
+
+[data-theme="dark"] .testimonials-text {
+	color: #e2e8f0;
+}
+
+[data-theme="dark"] .testimonials-name {
+	color: #f8fafc;
+}
+
+[data-theme="dark"] .testimonials-role {
+	color: #94a3b8;
+}
+
+[data-theme="dark"] .testimonials-dot {
+	background: #475569;
+}
+
+[data-theme="dark"] .testimonials-dot.is-active {
+	background: #34d399;
+}

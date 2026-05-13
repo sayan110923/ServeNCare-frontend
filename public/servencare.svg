@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <!-- Dark background -->
+  <rect width="200" height="200" fill="#0d1116" />
+  
+  <!-- Grey rounded rectangle (squircle) -->
+  <rect x="40" y="40" width="120" height="120" rx="32" fill="#434855" />
+  
+  <!-- Dark inner circle -->
+  <circle cx="100" cy="100" r="42" fill="#2c4044" />
+  
+  <!-- Green shield/crystal polygon -->
+  <polygon points="100,72 118,86 118,114 100,128 82,114 82,86" fill="#30a279" />
+  
+  <!-- Center white circle -->
+  <circle cx="100" cy="100" r="7" fill="#ffffff" />
+</svg>
