@@ -2,10 +2,28 @@
 export const SERVE_RT_EVENT = 'serve-rt';
 
 /**
+ * @param {string} apiBase e.g. https://api.example.com/api
+ * @returns {string|null} wss://api.example.com/ws or ws://…
+ */
+function wsBaseUrlFromApiBase(apiBase) {
+  const trimmed = apiBase?.trim();
+  if (!trimmed) return null;
+  try {
+    const origin = trimmed.replace(/\/+$/, '').replace(/\/api$/i, '');
+    const u = new URL(origin);
+    const wsProto = u.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${wsProto}//${u.host}/ws`;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * WebSocket URL for realtime (chat, notifications, SOS).
- * In dev, connect straight to the API host (not via Vite proxy) to avoid WS proxy issues.
- * If VITE_API_BASE_URL is set (e.g. https://…/api), dev uses wss/ws on that host.
- * Optional: VITE_WS_URL=wss://api.example.com/ws for an explicit URL.
+ * - VITE_WS_URL wins when set (full path to /ws or with query).
+ * - If VITE_API_BASE_URL is set (split frontend/API), WS uses that API host (dev + prod).
+ * - Dev without API base: ws://VITE_API_HOST:VITE_API_PORT/ws.
+ * - Prod without API base: same host as the page (monolith / reverse-proxy on one origin).
  */
 export function getWsConnectUrl() {
   const token = localStorage.getItem('token');
@@ -17,18 +35,12 @@ export function getWsConnectUrl() {
     return `${explicit}${sep}token=${encodeURIComponent(token)}`;
   }
 
+  const fromApi = wsBaseUrlFromApiBase(import.meta.env.VITE_API_BASE_URL || '');
+  if (fromApi) {
+    return `${fromApi}?token=${encodeURIComponent(token)}`;
+  }
+
   if (import.meta.env.DEV) {
-    const apiBase = import.meta.env.VITE_API_BASE_URL?.trim();
-    if (apiBase) {
-      try {
-        const origin = apiBase.replace(/\/+$/, '').replace(/\/api$/i, '');
-        const u = new URL(origin);
-        const wsProto = u.protocol === 'https:' ? 'wss:' : 'ws:';
-        return `${wsProto}//${u.host}/ws?token=${encodeURIComponent(token)}`;
-      } catch {
-        /* fall through to host:port */
-      }
-    }
     const host = import.meta.env.VITE_API_HOST || 'localhost';
     const port = import.meta.env.VITE_API_PORT || '5000';
     return `ws://${host}:${port}/ws?token=${encodeURIComponent(token)}`;
