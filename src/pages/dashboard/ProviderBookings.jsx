@@ -292,7 +292,7 @@ export default function ProviderBookings() {
   const tabInactive = isDark ? 'text-slate-400 hover:text-slate-100 hover:bg-slate-800' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50';
 
   return (
-    <div className={`mx-auto space-y-6 ${viewMode === 'kanban' || viewMode === 'calendar' ? 'max-w-[min(100%,85rem)] px-1 sm:px-3' : 'max-w-4xl'}`}>
+    <div className="space-y-6">
 
       {/* Page header */}
       <div className="flex items-center justify-between flex-wrap gap-3">

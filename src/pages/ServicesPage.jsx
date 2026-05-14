@@ -9,6 +9,7 @@ import {
 import Swal from 'sweetalert2';
 import { services as servicesApi, categories as categoriesApi, favorites as favoritesApi } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import ServicesMap from '../components/ServicesMap';
 import { publicUrl } from '../lib/publicUrl';
 import './ServicesPage.css';
@@ -152,6 +153,7 @@ export function ServiceCard({ s, isFavorite, onToggleFavorite }) {
 
 export default function ServicesPage() {
   const { user } = useAuth();
+  const { isDark } = useTheme();
   const [searchParams, setSearchParams] = useSearchParams();
   const [categories, setCategories] = useState([]);
   const [data, setData] = useState({ services: [], total: 0 });
@@ -218,7 +220,7 @@ export default function ServicesPage() {
       if (selectedServiceTypes.length > 0) filtered = filtered.filter(s => selectedServiceTypes.includes(s.service_type));
       setData({ ...d, services: filtered });
     }).catch(() => setData({ services: [], total: 0 })).finally(() => setLoading(false));
-  }, [q, selectedCategories, sort, selectedServiceTypes, filterByLocation, userLocation, radius]);
+  }, [q, selectedCategories, sort, selectedServiceTypes, filterByLocation, userLocation, radius, user?.role, user?.id]);
 
   const updateQuery = (k, v) => {
     const next = new URLSearchParams(searchParams);
@@ -430,10 +432,12 @@ export default function ServicesPage() {
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8">
           <div className="text-center mb-8">
             <h1 className="text-4xl lg:text-5xl font-black text-white mb-3 leading-tight">
-              Find your perfect service
+              {user?.role === 'provider' ? 'Your marketplace listings' : 'Find your perfect service'}
             </h1>
             <p className="text-emerald-100 text-lg max-w-xl mx-auto">
-              Browse verified providers. Book at your location, theirs, or online.
+              {user?.role === 'provider'
+                ? 'Only services you publish appear here. You cannot browse other providers’ listings.'
+                : 'Browse verified providers. Book at your location, theirs, or online.'}
             </p>
           </div>
 
@@ -507,6 +511,33 @@ export default function ServicesPage() {
 
           {/* Main */}
           <div className="flex-1 min-w-0">
+            {user?.role === 'provider' && (
+              <div
+                className={`mb-5 rounded-2xl border px-4 py-3 text-sm ${
+                  isDark
+                    ? 'border-amber-500/35 bg-gradient-to-br from-amber-950/60 via-slate-900/90 to-slate-950 ring-1 ring-amber-500/15'
+                    : 'border-amber-200 bg-amber-50 text-amber-950'
+                }`}
+              >
+                <p className={`font-bold ${isDark ? 'text-amber-100' : 'text-amber-900'}`}>Provider view</p>
+                <p className={`mt-1 leading-relaxed ${isDark ? 'text-slate-300' : 'text-amber-800/90'}`}>
+                  This page shows{' '}
+                  <strong className={isDark ? 'text-amber-50' : undefined}>only your</strong> active services. To add or edit listings, use{' '}
+                  <Link
+                    to="/dashboard/provider/services"
+                    className={`font-semibold underline underline-offset-2 ${
+                      isDark
+                        ? 'text-amber-300 hover:text-amber-200'
+                        : 'text-amber-900 hover:text-amber-950'
+                    }`}
+                  >
+                    My Services
+                  </Link>{' '}
+                  in your dashboard.
+                </p>
+              </div>
+            )}
+
             {/* Toolbar */}
             <div className="flex items-center justify-between gap-4 flex-wrap mb-5">
               <div className="flex items-center gap-3">
@@ -597,8 +628,14 @@ export default function ServicesPage() {
                 <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mb-4 mx-auto">
                   <Search size={28} className="text-slate-400" />
                 </div>
-                <p className="text-lg font-bold text-slate-700 mb-1.5">No services found</p>
-                <p className="text-sm text-slate-400 max-w-xs">Try adjusting your filters or search term.</p>
+                <p className="text-lg font-bold text-slate-700 mb-1.5">
+                  {user?.role === 'provider' ? 'No matching listings' : 'No services found'}
+                </p>
+                <p className="text-sm text-slate-400 max-w-xs">
+                  {user?.role === 'provider'
+                    ? 'You have no active listings yet, or filters hide them. Open My Services in your dashboard to create one.'
+                    : 'Try adjusting your filters or search term.'}
+                </p>
                 {activeFiltersCount > 0 && (
                   <button type="button"
                     onClick={() => { setSelectedCategories([]); setSelectedServiceTypes([]); setFilterByLocation(false); }}

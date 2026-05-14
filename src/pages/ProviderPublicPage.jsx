@@ -67,6 +67,8 @@ export default function ProviderPublicPage() {
     }
   }, [user?.role, favoriteIds]);
 
+  const hidePeerProviderServices = user?.role === 'provider' && user?.id !== id;
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <div className="border-b border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
@@ -139,9 +141,23 @@ export default function ProviderPublicPage() {
 
           <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
             <h2 className="text-lg font-bold text-slate-800 dark:text-white mb-6">
-              Services <span className="text-slate-400 font-semibold">({services.length})</span>
+              Services
+              {!hidePeerProviderServices && (
+                <span className="text-slate-400 font-semibold"> ({services.length})</span>
+              )}
             </h2>
-            {!services.length ? (
+            {hidePeerProviderServices ? (
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 px-6 py-12 text-center">
+                <p className="text-slate-800 dark:text-slate-100 font-semibold mb-2">Other providers’ services are hidden</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                  As a service provider you can only browse and manage your own listings. Open{' '}
+                  <Link to="/dashboard/provider/services" className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">
+                    My Services
+                  </Link>{' '}
+                  to edit yours, or switch to a customer account to book from the marketplace.
+                </p>
+              </div>
+            ) : !services.length ? (
               <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 py-16 text-center text-slate-500 text-sm">
                 No active listings from this provider right now.
               </div>

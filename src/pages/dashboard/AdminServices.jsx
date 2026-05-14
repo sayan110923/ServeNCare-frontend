@@ -48,7 +48,7 @@ export default function AdminServices() {
   });
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-slate-800">All Services</h1>

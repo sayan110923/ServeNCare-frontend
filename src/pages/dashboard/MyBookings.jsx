@@ -211,7 +211,7 @@ export default function MyBookings() {
   const card = isDark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-100';
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
+    <div className="space-y-5">
 
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">

@@ -43,7 +43,7 @@ export default function AdminContactMessages() {
   const unreadCount = messages.filter((m) => !m.read).length;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 py-4">
+    <div className="space-y-6 py-4">
       <Link to="/dashboard/admin" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
         <ArrowLeft size={16} /> Back to overview
       </Link>

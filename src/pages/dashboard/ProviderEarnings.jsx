@@ -34,7 +34,7 @@ export default function ProviderEarnings() {
   const tx = data.transactions || [];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="space-y-6">
 
       {/* Header */}
       <div>

@@ -78,7 +78,7 @@ export default function ProviderServices() {
   });
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="space-y-6">
 
       {!isVerified && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-center gap-4">
