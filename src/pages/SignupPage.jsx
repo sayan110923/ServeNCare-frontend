@@ -12,7 +12,7 @@ import {
 	ArrowLeft,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { GoogleLogin } from "@react-oauth/google";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 import { useAuth } from "../context/AuthContext";
 import AuthThemeToggle from "../components/AuthThemeToggle";
 
@@ -320,14 +320,13 @@ const SignupPage = () => {
 						<div className="social-signup">
 							{import.meta.env.VITE_GOOGLE_CLIENT_ID ? (
 								<div className="google-login-wrapper">
-									<GoogleLogin
+									<GoogleLoginButton
 										onSuccess={handleGoogleSuccess}
 										onError={handleGoogleError}
 										theme="outline"
 										size="large"
 										text="signup_with"
 										shape="rectangular"
-										width="100%"
 									/>
 								</div>
 							) : (
