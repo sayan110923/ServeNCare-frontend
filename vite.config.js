@@ -8,8 +8,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': { target: 'http://localhost:5000', changeOrigin: true },
-      '/uploads': { target: 'http://localhost:5000', changeOrigin: true },
+      '/api': { target: 'https://apiservencare.zyloes.app', changeOrigin: true },
+      '/uploads': { target: 'https://apiservencare.zyloes.app', changeOrigin: true },
       /* Realtime WS: client uses ws://localhost:5000 in dev (see src/lib/realtime.js) to avoid proxy ECONNABORTED noise */
     },
   },
