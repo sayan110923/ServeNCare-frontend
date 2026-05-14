@@ -6,6 +6,7 @@ import {
 import { auth as authApi, uploadImage } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { publicUrl } from '../../lib/publicUrl';
 
 const GENDER_OPTIONS = [
   { value: '', label: 'Select gender' },
@@ -168,7 +169,7 @@ export default function TakerProfile() {
               <div className="relative -mt-14 flex-shrink-0">
                 <div className="w-28 h-28 rounded-2xl border-4 border-white bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-3xl font-black text-white shadow-xl">
                   {authUser?.avatar_url
-                    ? <img src={authUser.avatar_url} alt="" className="w-full h-full rounded-xl object-cover" />
+                    ? <img src={publicUrl(authUser.avatar_url)} alt="" className="w-full h-full rounded-xl object-cover" />
                     : initials}
                 </div>
                 <button type="button"

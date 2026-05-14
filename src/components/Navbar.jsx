@@ -12,6 +12,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import "./Navbar.css";
+import { publicUrl } from "../lib/publicUrl";
 
 const Navbar = () => {
 	const { user, logout } = useAuth();
@@ -110,7 +111,7 @@ const Navbar = () => {
 								onClick={(e) => { e.stopPropagation(); setUserMenuOpen(!userMenuOpen); }}
 								aria-expanded={userMenuOpen}
 							>
-								<span className="navbar-avatar">{user.avatar_url ? <img src={user.avatar_url} alt="" /> : (user.full_name?.[0] || "?")}</span>
+								<span className="navbar-avatar">{user.avatar_url ? <img src={publicUrl(user.avatar_url)} alt="" /> : (user.full_name?.[0] || "?")}</span>
 								<span className="navbar-user-name">{user.full_name}</span>
 								<ChevronDown size={16} />
 							</button>

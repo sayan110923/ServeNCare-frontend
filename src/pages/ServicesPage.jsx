@@ -10,6 +10,7 @@ import Swal from 'sweetalert2';
 import { services as servicesApi, categories as categoriesApi, favorites as favoritesApi } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import ServicesMap from '../components/ServicesMap';
+import { publicUrl } from '../lib/publicUrl';
 import './ServicesPage.css';
 
 const SERVICE_TYPES = [
@@ -48,7 +49,7 @@ export function ServiceCard({ s, isFavorite, onToggleFavorite }) {
       {/* Image / placeholder */}
       <div className="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden flex-shrink-0">
         {s.images?.[0] ? (
-          <img src={s.images[0]} alt={s.title}
+          <img src={publicUrl(s.images[0])} alt={s.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         ) : (
           <div className="w-full h-full flex items-center justify-center"

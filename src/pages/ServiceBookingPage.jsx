@@ -7,6 +7,7 @@ import {
 import { services as servicesApi, bookings as bookingsApi, payments as paymentsApi } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { publicUrl } from '../lib/publicUrl';
 
 const TYPE_LABEL = { at_customer: 'At your location', at_provider: "At provider's location", online: 'Online' };
 
@@ -298,7 +299,7 @@ export default function ServiceBookingPage() {
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Order summary</p>
           <div className="flex gap-4">
             {service.images?.[0] ? (
-              <img src={service.images[0]} alt="" className="w-20 h-20 rounded-xl object-cover flex-shrink-0" />
+              <img src={publicUrl(service.images[0])} alt="" className="w-20 h-20 rounded-xl object-cover flex-shrink-0" />
             ) : (
               <div className="w-20 h-20 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl flex-shrink-0">
                 {service.category_name?.[0] || '•'}

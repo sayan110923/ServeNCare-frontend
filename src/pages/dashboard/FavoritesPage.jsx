@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Star, MapPin, Trash2 } from 'lucide-react';
 import { favorites as favoritesApi } from '../../api/client';
+import { publicUrl } from '../../lib/publicUrl';
 
 export default function FavoritesPage() {
   const [list, setList] = useState([]);
@@ -57,7 +58,7 @@ export default function FavoritesPage() {
               className="group flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-lg transition-all">
               <div className="relative h-40 bg-slate-100 flex-shrink-0">
                 {s.images?.[0] ? (
-                  <img src={s.images[0]} alt="" className="w-full h-full object-cover" />
+                  <img src={publicUrl(s.images[0])} alt="" className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-sky-50 to-slate-100">
                     <span className="text-4xl">{s.category_name?.[0] || '✦'}</span>

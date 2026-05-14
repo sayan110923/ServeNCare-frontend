@@ -10,6 +10,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { notifications as notifApi } from '../../api/client';
 import { SERVE_RT_EVENT, getWsConnectUrl } from '../../lib/realtime';
+import { publicUrl } from '../../lib/publicUrl';
 
 const takerNav = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Discover' },
@@ -233,7 +234,7 @@ export default function DashboardLayout({ children, role }) {
               <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm overflow-hidden"
                 style={{ background: 'linear-gradient(135deg, #10B981, #0D9488)' }}>
                 {user?.avatar_url
-                  ? <img src={user.avatar_url} alt="" className="w-full h-full object-cover" />
+                  ? <img src={publicUrl(user.avatar_url)} alt="" className="w-full h-full object-cover" />
                   : initials}
               </div>
               <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-[#0C1220] rounded-full" />
@@ -409,7 +410,7 @@ export default function DashboardLayout({ children, role }) {
                 className={`flex items-center gap-2.5 h-10 pl-2 pr-3 rounded-xl transition-colors ${isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-200/70'}`}>
                 <div className="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-xs overflow-hidden flex-shrink-0"
                   style={{ background: 'linear-gradient(135deg, #10B981, #0D9488)' }}>
-                  {user?.avatar_url ? <img src={user.avatar_url} alt="" className="w-full h-full object-cover" /> : initials}
+                  {user?.avatar_url ? <img src={publicUrl(user.avatar_url)} alt="" className="w-full h-full object-cover" /> : initials}
                 </div>
                 <span className={`text-sm font-semibold hidden sm:block max-w-[130px] truncate ${isDark ? 'text-slate-100' : 'text-slate-700'}`}>{user?.full_name}</span>
               </button>

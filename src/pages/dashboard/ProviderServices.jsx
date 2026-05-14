@@ -5,6 +5,7 @@ import { provider as providerApi, services as servicesApi } from '../../api/clie
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import Swal from 'sweetalert2';
+import { publicUrl } from '../../lib/publicUrl';
 
 export default function ProviderServices() {
   const { user } = useAuth();
@@ -176,7 +177,7 @@ export default function ProviderServices() {
                   {/* Thumbnail */}
                   {s.images?.[0] ? (
                     <div className="w-[72px] h-[72px] rounded-xl overflow-hidden flex-shrink-0 bg-slate-100">
-                      <img src={s.images[0]} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <img src={publicUrl(s.images[0])} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                     </div>
                   ) : (
                     <div className="w-[72px] h-[72px] rounded-xl flex-shrink-0 flex items-center justify-center font-black text-xl"

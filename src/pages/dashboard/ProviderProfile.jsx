@@ -7,6 +7,7 @@ import {
 import { provider as providerApi, uploadImage, auth as authApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ServiceAreaMap from '../../components/ServiceAreaMap';
+import { publicUrl } from '../../lib/publicUrl';
 
 const GENDER_OPTIONS = [
   { value: '', label: 'Select gender' },
@@ -284,7 +285,7 @@ export default function ProviderProfile() {
               <div className="relative -mt-14 flex-shrink-0">
                 <div className="w-28 h-28 rounded-2xl border-4 border-white bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-3xl font-black text-white shadow-xl">
                   {user?.avatar_url
-                    ? <img src={user.avatar_url} alt="" className="w-full h-full rounded-xl object-cover" />
+                    ? <img src={publicUrl(user.avatar_url)} alt="" className="w-full h-full rounded-xl object-cover" />
                     : initials}
                 </div>
                 <button type="button"

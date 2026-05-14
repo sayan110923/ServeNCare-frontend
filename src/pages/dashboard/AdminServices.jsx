@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, ChevronLeft, ChevronRight, ExternalLink, MapPin, Star, Briefcase } from 'lucide-react';
 import { admin } from '../../api/client';
+import { publicUrl } from '../../lib/publicUrl';
 
 const STATUS_COLORS = {
   active:   'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -100,7 +101,7 @@ export default function AdminServices() {
                 <div className="flex items-start gap-4 p-4">
                   {s.images?.[0] ? (
                     <div className="w-16 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100">
-                      <img src={s.images[0]} alt="" className="w-full h-full object-cover" />
+                      <img src={publicUrl(s.images[0])} alt="" className="w-full h-full object-cover" />
                     </div>
                   ) : (
                     <div className="w-16 h-14 rounded-xl flex-shrink-0 bg-emerald-50 flex items-center justify-center">

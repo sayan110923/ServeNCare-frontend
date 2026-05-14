@@ -13,6 +13,7 @@ import 'leaflet/dist/leaflet.css';
 import { services as servicesApi, reviews as reviewsApi, favorites as favoritesApi } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { publicUrl } from '../lib/publicUrl';
 
 let DefaultIcon = L.icon({ iconUrl: icon, shadowUrl: iconShadow, iconSize: [25,41], iconAnchor: [12,41] });
 L.Marker.prototype.options.icon = DefaultIcon;
@@ -108,7 +109,7 @@ export default function ServiceDetail() {
               <div className="space-y-3">
                 <div className="relative rounded-3xl overflow-hidden bg-slate-200"
                   style={{ height: 420, boxShadow: '0 4px 24px rgba(0,0,0,0.12)' }}>
-                  <img src={images[selectedImage]} alt={service.title}
+                  <img src={publicUrl(images[selectedImage])} alt={service.title}
                     className="w-full h-full object-cover" />
                   {images.length > 1 && (
                     <>
@@ -134,7 +135,7 @@ export default function ServiceDetail() {
                     {images.map((img, i) => (
                       <button key={i} type="button" onClick={() => setSelectedImage(i)}
                         className={`w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 transition-all ${i === selectedImage ? 'ring-2 ring-emerald-500 ring-offset-2' : 'opacity-60 hover:opacity-100'}`}>
-                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <img src={publicUrl(img)} alt="" className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -311,7 +312,7 @@ export default function ServiceDetail() {
                 <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-black text-xl overflow-hidden flex-shrink-0"
                   style={{ background: 'linear-gradient(135deg,#059669,#0D9488)' }}>
                   {service.provider_avatar
-                    ? <img src={service.provider_avatar} alt="" className="w-full h-full object-cover" />
+                    ? <img src={publicUrl(service.provider_avatar)} alt="" className="w-full h-full object-cover" />
                     : (service.provider_name?.[0] || '?')}
                 </div>
                 <div className="flex-1">

@@ -5,6 +5,7 @@ import {
   Search, X, Star, Users, SlidersHorizontal,
 } from 'lucide-react';
 import { providers as providersApi } from '../api/client';
+import { publicUrl } from '../lib/publicUrl';
 
 export default function ProvidersDirectoryPage() {
   const [list, setList] = useState([]);
@@ -176,7 +177,7 @@ export default function ProvidersDirectoryPage() {
                   <div className="relative flex-shrink-0">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-50 dark:from-emerald-900/50 dark:to-teal-950/30 flex items-center justify-center overflow-hidden border border-emerald-100/80 dark:border-emerald-800/50">
                       {p.avatar_url ? (
-                        <img src={p.avatar_url} alt="" className="w-full h-full object-cover" />
+                        <img src={publicUrl(p.avatar_url)} alt="" className="w-full h-full object-cover" />
                       ) : (
                         <span className="text-2xl font-black text-emerald-700 dark:text-emerald-400 select-none">
                           {p.full_name?.[0]?.toUpperCase() || '?'}

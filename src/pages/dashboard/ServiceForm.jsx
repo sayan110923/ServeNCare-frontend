@@ -5,6 +5,7 @@ import Swal from 'sweetalert2';
 import { services as servicesApi, categories as categoriesApi, uploadImage } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ServiceAreaMap from '../../components/ServiceAreaMap';
+import { publicUrl } from '../../lib/publicUrl';
 
 const emptyForm = () => ({
   title: '', description: '', category_id: '',
@@ -282,7 +283,7 @@ export default function ServiceForm() {
           <div className="flex flex-wrap gap-3">
             {(form.images || []).map((url, idx) => (
               <div key={idx} className="relative group w-24 h-20 rounded-xl overflow-hidden border border-slate-200">
-                <img src={url} alt="" className="w-full h-full object-cover" />
+                <img src={publicUrl(url)} alt="" className="w-full h-full object-cover" />
                 {idx === 0 && (
                   <span className="absolute bottom-0 left-0 right-0 text-center text-[9px] font-bold bg-black/60 text-white py-0.5">
                     THUMBNAIL

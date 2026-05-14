@@ -1,6 +1,8 @@
 import axios from 'axios';
+import { publicUrl } from '../lib/publicUrl';
 
-const baseURL = '/api';
+const baseURL =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || '/api';
 
 const client = axios.create({
   baseURL,
@@ -33,7 +35,7 @@ export async function uploadImage(file) {
       'Content-Type': 'multipart/form-data',
     },
   });
-  return data.url;
+  return publicUrl(data.url);
 }
 
 export const auth = {

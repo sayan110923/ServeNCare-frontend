@@ -5,6 +5,7 @@ import Swal from 'sweetalert2';
 import { providers as providersApi, favorites as favoritesApi } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { ServiceCard } from './ServicesPage';
+import { publicUrl } from '../lib/publicUrl';
 
 export default function ProviderPublicPage() {
   const { id } = useParams();
@@ -100,7 +101,7 @@ export default function ProviderPublicPage() {
             <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-14 flex flex-col sm:flex-row gap-8 items-start">
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-emerald-100 to-emerald-50 dark:from-emerald-900/50 dark:to-emerald-950/30 flex items-center justify-center overflow-hidden border border-emerald-100/80 dark:border-emerald-800/50 flex-shrink-0">
                 {provider.avatar_url ? (
-                  <img src={provider.avatar_url} alt="" className="w-full h-full object-cover" />
+                  <img src={publicUrl(provider.avatar_url)} alt="" className="w-full h-full object-cover" />
                 ) : (
                   <span className="text-3xl font-black text-emerald-700 dark:text-emerald-400">{provider.full_name?.[0] || '?'}</span>
                 )}
