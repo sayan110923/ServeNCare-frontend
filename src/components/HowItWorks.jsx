@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Search, UserCheck, Calendar, CheckCircle } from "lucide-react";
 import "./HowItWorks.css";
 
@@ -104,9 +105,9 @@ const HowItWorks = () => {
 				</div>
 
 				<div className="how-it-works-cta">
-					<button className="btn btn-primary btn-lg">
+					<Link to="/services" className="btn btn-primary btn-lg">
 						Start Your Journey
-					</button>
+					</Link>
 				</div>
 			</div>
 		</section>

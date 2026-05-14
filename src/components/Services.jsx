@@ -18,7 +18,7 @@ import {
 	ArrowRight,
 	CheckCircle2,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { categories as categoriesApi } from "../api/client";
 import "./Services.css";
 
@@ -416,10 +416,10 @@ const Services = () => {
 							</p>
 						</div>
 					</div>
-					<button className="btn btn-primary btn-lg">
+					<Link to="/services" className="btn btn-primary btn-lg">
 						Browse All Services
 						<ArrowRight size={20} />
-					</button>
+					</Link>
 				</div>
 			</div>
 		</section>

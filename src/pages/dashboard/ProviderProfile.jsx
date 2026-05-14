@@ -266,7 +266,7 @@ export default function ProviderProfile() {
   const initials = user?.full_name?.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() || '?';
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6 pt-4 sm:pt-6">
 
       {/* ── HERO CARD ────────────────────────────────── */}
       <div className="rounded-2xl overflow-hidden bg-white border border-slate-100 shadow-sm">
@@ -302,7 +302,7 @@ export default function ProviderProfile() {
                   onChange={handleAvatarUpload}
                 />
               </div>
-              <div className="pb-1">
+              <div className="pb-1  pt-3">
                 <h1 className="text-2xl font-black text-slate-900 leading-tight">{user?.full_name || 'Provider'}</h1>
                 {form.tagline && <p className="text-sm text-slate-500 mt-0.5">{form.tagline}</p>}
                 <div className="flex flex-wrap items-center gap-2 mt-2">

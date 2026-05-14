@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
 	Target,
 	Eye,
@@ -267,12 +268,12 @@ const AboutPage = () => {
 							providers on our platform
 						</p>
 						<div className="cta-buttons">
-							<button className="btn btn-primary btn-lg">
+							<Link to="/services" className="btn btn-primary btn-lg">
 								Find Services
-							</button>
-							<button className="btn btn-white btn-lg">
+							</Link>
+							<Link to="/signup" className="btn btn-white btn-lg">
 								Become a Provider
-							</button>
+							</Link>
 						</div>
 					</div>
 				</div>

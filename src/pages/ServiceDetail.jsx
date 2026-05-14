@@ -92,7 +92,7 @@ export default function ServiceDetail() {
 
   return (
     <div className={`min-h-screen ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`} style={{ paddingTop: 88, paddingBottom: 48, fontFamily: '"Inter", -apple-system, sans-serif' }}>
-      <div className="max-w-7xl mx-auto px-5 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-4 sm:pt-6">
 
         {/* Back link */}
         <Link to="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-800 transition-colors mb-6">

@@ -98,7 +98,7 @@ export default function AdminProfile() {
   const initials = authUser?.full_name?.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase() || '?';
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6 pt-4 sm:pt-6">
 
       {/* ── HERO CARD ────────────────────────────────── */}
       <div className={`rounded-2xl overflow-hidden border shadow-sm ${isDark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-100'}`}>
@@ -134,7 +134,7 @@ export default function AdminProfile() {
                   onChange={handleAvatarUpload}
                 />
               </div>
-              <div className="pb-1">
+              <div className="pb-1 pt-3">
                 <h1 className={`text-2xl font-black leading-tight ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>{form.full_name || 'Admin'}</h1>
                 <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{form.email}</p>
                 <div className="flex flex-wrap items-center gap-2 mt-2">

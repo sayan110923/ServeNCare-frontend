@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
 	MapPin,
 	Shield,
@@ -123,9 +124,9 @@ const Features = () => {
 						<h3>Ready to experience the difference?</h3>
 						<p>Join thousands of satisfied users and providers</p>
 					</div>
-					<button className="btn btn-primary btn-lg">
+					<Link to="/signup" className="btn btn-primary btn-lg">
 						Get Started Now
-					</button>
+					</Link>
 				</div>
 			</div>
 		</section>
